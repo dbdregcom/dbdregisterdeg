@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลทะเบียนพาณิชย์ - REGCOM</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ตั้งค่าหน้าจอพื้นหลัง (เหมือนโต๊ะทำงาน หรือโปรแกรมดู PDF) */
+        body {
+            background-color: #5eceff1; /* สีเทาอ่อนสบายต*/
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Sarabun', sans-serif;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        /* จำลองกระดาษ A4 */
+        .paper-a4 {
+            background-color: #ffffff;
+            width: 210mm; /* ความกว้างมาตรฐาน A4 */
+            min-height: 297mm; /* ความสูงมาตรฐาน A4 */
+            padding: 60px 50px; /* ขอบกระดาษ */
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            position: relative;
+            box-sizing: border-box;
+        }
+
+        /* หัวกระดาษ */
+        .header-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .header-url {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .divider {
+            border-top: 1px solid #ccc;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        /* ส่วนชื่อหน่วยงาน (เน้นทางการ) */
+        .authority-section {
+            text-align: center;
+            color: #311b92; /* สีม่วงกรมท่า ดูเป็นทางการ */
+            font-weight: 700;
+            font-size: 18px;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        /* ตารางข้อมูล */
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px; /* ขนาดตัวหนังสือมาตรฐานเอกสาร */
+            line-height: 1.6;
+        }
+
+        .info-table td {
+            padding: 8px 5px;
+            vertical-align: top;
+        }
+
+        /* คอลัมน์หัวข้อ (ซ้าย) */
+        .col-label {
+            text-align: right;
+            width: 35%; /* ปรับสัดส่วนให้สวยงาม */
+            font-weight: 700;
+            color: #333;
+            white-space: nowrap;
+        }
+
+        /* คอลัมน์เครื่องหมาย : */
+        .col-sep {
+            text-align: center;
+            width: 5%;
+            font-weight: 700;
+            color: #333;
+        }
+
+        /* คอลัมน์ข้อมูล (ขวา) */
+        .col-value {
+            text-align: left;
+            width: 60%;
+            color: #000;
+            font-weight: 400;
+        }
+
+        /* สถานะ */
+        .status-active {
+            color: #006400; /* เขียวเข้มราชการ */
+            font-weight: 700;
+        }
+
+        /* การตั้งค่าสำหรับการพิมพ์ (Print) */
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .paper-a4 {
+                width: 100%;
+                box-shadow: none;
+                padding: 40px;
+                margin: 0;
+            }
+            /* ซ่อนสิ่งที่ไม่อยากให้พิมพ์ติดออกมาได้ที่นี่ */
+        }
+
+        /* การแสดงผลบนมือถือ */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+                background-color: #f0f2f5;
+            }
+            .paper-a4 {
+                width: 100%;
+                min-height: auto;
+                padding: 30px 20px;
+            }
+            .col-label {
+                white-space: normal;
+                width: 40%;
+            }
+            .info-table {
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="paper-a4">
+        <div class="header-section">
+            <div class="header-title">REGCOM :: INFORMATION</div>
+            <div class="header-url">https://dbdreg.com.dbd.go.th</div>
+            <div class="divider"></div>
+        </div>
+
+        <div class="authority-section">
+            <div>เทศบาลตำบลบางหญ้าแพรก</div>
+            <div>ระบบจดทะเบียนพาณิชย์ (ตรวจสอบข้อมูล QR CODE)</div>
+            <div>ข้อมูลทะเบียนพาณิชย์</div>
+        </div>
+
+        <table class="info-table">
+            <tr>
+                <td class="col-label">ทะเบียนเลขที่</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">1003267000443</td>
+            </tr>
+            <tr>
+                <td class="col-label">เลขคำขอจัดตั้งเลขที่</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">1390200053987</td>
+            </tr>
+            <tr>
+                <td class="col-label">คำขอเปลี่ยนแปลงเลขที่</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">1390200053987</td>
+            </tr>
+            <tr>
+                <td class="col-label">ชื่อผู้ประกอบพาณิชยกิจ</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">นางสาวพิชญาพร บุญชัย</td>
+            </tr>
+            <tr>
+                <td class="col-label">จดทะเบียน เมื่อวันที่</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">2 กันยายน 2568</td>
+            </tr>
+            <tr>
+                <td class="col-label">ชื่อพาณิชยกิจ</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">บริษัท เคแอนด์วาย ชิ้ปปิ้งคาร์โก้ จำกัด</td>
+            </tr>
+            <tr>
+                <td class="col-label">ชนิดแห่งพาณิชยกิจ</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">จำหน่ายชิ้นส่วนไก่และอาหารแช่แข็งส่งออก</td>
+            </tr>
+            <tr>
+                <td class="col-label">ที่ตั้งสำนักงานใหญ่</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">
+                    เลขที่ 71/2 หมู่ 3 ตำบลบางหญ้าแพรก <br>
+                    อำเภอเมืองสมุทรสาคร<br>
+                    จังหวัดสมุทรสาคร 74000
+                </td>
+            </tr>
+            <tr>
+                <td class="col-label">นายทะเบียนพาณิชย์</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">นางศุภภร ประชุมพันธุ์</td>
+            </tr>
+            <tr>
+                <td class="col-label">สำนักงานจดทะเบียน</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">เทศบาลตำบลบางหญ้าแพรก</td>
+            </tr>
+            <tr>
+                <td class="col-label">สถานะทะเบียนพาณิชย์</td>
+                <td class="col-sep">:</td>
+                <td class="col-value status-active">ดำเนินกิจการ (ข้อมูลปัจจุบัน)</td>
+            </tr>
+            <tr>
+                <td class="col-label">ชื่อเว็บไซต์</td>
+                <td class="col-sep">:</td>
+                <td class="col-value">-</td>
+            </tr>
+        </table>
+    </div>
+
+</body>
+</html>
